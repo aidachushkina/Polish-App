@@ -7,6 +7,8 @@ const defaultState = {
   xpByLesson: {}, // { [lessonId]: xp }
   streak: 0, // дней подряд
   lastActiveDate: null, // 'YYYY-MM-DD'
+  knownWords: [], // ключи выученных слов (тренажёр слов)
+  bestStreak: 0, // лучшая серия за всё время
 }
 
 function todayStr() {
@@ -53,7 +55,8 @@ export function touchStreak(state) {
     else if (diff > 1) streak = 1
     // diff <= 0 (часовые/перемотка) — оставляем как есть
   }
-  const next = { ...state, streak, lastActiveDate: today }
+  const bestStreak = Math.max(state.bestStreak || 0, streak)
+  const next = { ...state, streak, bestStreak, lastActiveDate: today }
   saveProgress(next)
   return next
 }
@@ -78,6 +81,26 @@ export function totalXp(state) {
 export function isUnlocked(state, lessonId) {
   if (lessonId === 1) return true
   return state.completed.includes(lessonId - 1)
+}
+
+// --- Тренажёр слов ---------------------------------------------------------
+
+export function isWordKnown(state, key) {
+  return (state.knownWords || []).includes(key)
+}
+
+// Отметить/снять отметку «выучено» для слова. Возвращает новое состояние.
+export function setWordKnown(state, key, known) {
+  const set = new Set(state.knownWords || [])
+  if (known) set.add(key)
+  else set.delete(key)
+  const next = { ...state, knownWords: [...set] }
+  saveProgress(next)
+  return next
+}
+
+export function knownWordsCount(state) {
+  return (state.knownWords || []).length
 }
 
 export function resetProgress() {

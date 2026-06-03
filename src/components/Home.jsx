@@ -1,5 +1,6 @@
 import React from 'react'
-import { isUnlocked, totalXp } from '../utils/progress.js'
+import { isUnlocked } from '../utils/progress.js'
+import Dashboard from './Dashboard.jsx'
 
 function CheckIcon() {
   return (
@@ -66,34 +67,22 @@ function LessonNode({ lesson, state, alignLeft, onOpen }) {
 }
 
 export default function Home({ lessons, state, onOpen, onReset }) {
-  const xp = totalXp(state)
-  const completedCount = state.completed.length
-
   return (
-    <div className="mx-auto max-w-xl px-5 pb-20">
-      <header className="sticky top-0 z-10 -mx-5 bg-[#f7f8fa]/90 px-5 pb-4 pt-8 backdrop-blur">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Polski</h1>
-            <p className="text-sm text-gray-500">польский для русскоговорящих</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-white px-4 py-2 text-center shadow-sm ring-1 ring-gray-100">
-              <div className="text-lg font-bold text-accent-600">{state.streak}</div>
-              <div className="text-[11px] uppercase tracking-wide text-gray-400">дней</div>
-            </div>
-            <div className="rounded-2xl bg-white px-4 py-2 text-center shadow-sm ring-1 ring-gray-100">
-              <div className="text-lg font-bold text-accent-600">{xp}</div>
-              <div className="text-[11px] uppercase tracking-wide text-gray-400">XP</div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-3 text-sm text-gray-400">
-          Пройдено уроков: {completedCount} из {lessons.length}
+    <div className="mx-auto max-w-xl px-5 pb-28">
+      <header className="flex items-center justify-between pb-2 pt-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Polski</h1>
+          <p className="text-sm text-gray-500">польский для русскоговорящих</p>
         </div>
       </header>
 
-      <div className="mt-6 flex flex-col gap-6">
+      <div className="mt-2">
+        <Dashboard state={state} lessonsTotal={lessons.length} />
+      </div>
+
+      <h2 className="mt-8 text-lg font-bold text-gray-900">Путь обучения</h2>
+
+      <div className="mt-4 flex flex-col gap-6">
         {lessons.map((lesson, i) => (
           <LessonNode
             key={lesson.id}
