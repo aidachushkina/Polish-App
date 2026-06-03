@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-ssr
+polski-app.html
 *.local
 .vite
 .DS_Store
