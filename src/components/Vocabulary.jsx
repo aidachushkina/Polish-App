@@ -18,6 +18,30 @@ function knownInList(state, words) {
   return words.filter((w) => isWordKnown(state, w.pl)).length
 }
 
+// Картинка к слову: кружок цвета (тема «Цвета») или эмодзи. Иначе ничего.
+function WordPicture({ word, size = 'lg' }) {
+  const dim = size === 'lg' ? 'h-20 w-20' : 'h-9 w-9'
+  const emojiSize = size === 'lg' ? 'text-5xl' : 'text-2xl'
+  if (word.color) {
+    const isWhite = word.color.toLowerCase() === '#ffffff'
+    return (
+      <span
+        className={`inline-block rounded-full ${dim} ${isWhite ? 'ring-2 ring-gray-200' : ''}`}
+        style={{ backgroundColor: word.color }}
+        aria-hidden="true"
+      />
+    )
+  }
+  if (word.emoji) {
+    return (
+      <span className={`leading-none ${emojiSize}`} aria-hidden="true">
+        {word.emoji}
+      </span>
+    )
+  }
+  return null
+}
+
 // --- Экран выбора темы -------------------------------------------------------
 function Menu({ state, direction, setDirection, onStart }) {
   const allKnown = knownInList(state, allWords)
@@ -172,6 +196,11 @@ function Session({ deck, direction, state, onSetWordKnown, onExit, onRestart }) 
           <span className="mb-3 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
             выучено
           </span>
+        )}
+        {(word.emoji || word.color) && (
+          <div className="mb-5 flex h-20 items-center justify-center">
+            <WordPicture word={word} size="lg" />
+          </div>
         )}
         <span className="text-4xl font-bold text-gray-900">{front}</span>
 
