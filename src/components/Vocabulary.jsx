@@ -3,6 +3,7 @@ import { vocabCategories, allWords } from '../data/vocab.js'
 import { isWordKnown } from '../utils/progress.js'
 import { SpeakButton, ProgressBar } from './ui.jsx'
 import { speakPolish } from '../utils/speech.js'
+import VocabStats from './VocabStats.jsx'
 
 function shuffle(arr) {
   const a = [...arr]
@@ -24,6 +25,10 @@ function Menu({ state, direction, setDirection, onStart }) {
     <div className="mx-auto max-w-xl px-5 pb-28 pt-8">
       <h1 className="text-2xl font-bold text-gray-900">Тренажёр слов</h1>
       <p className="mt-1 text-gray-500">Карточки: повторяйте и отмечайте выученное.</p>
+
+      <div className="mt-5">
+        <VocabStats state={state} />
+      </div>
 
       <div className="mt-5 flex items-center gap-2 rounded-2xl bg-white p-1 shadow-sm ring-1 ring-gray-100">
         <DirButton active={direction === 'pl-ru'} onClick={() => setDirection('pl-ru')}>
